@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 2｜代償修正</title>
+  <style>
+    :root{
+      --dark:#162116;
+      --dark2:#25311f;
+      --cream:#f1ece3;
+      --cream2:#fbf7ee;
+      --paper:#fff8e8;
+      --text:#1f211c;
+      --muted:#7d776b;
+      --green:#3f5a32;
+      --green2:#5f7a4e;
+      --line:#d8d1c5;
+      --shadow:0 20px 54px rgba(0,0,0,.15);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 8%,rgba(63,90,50,.11),transparent 30%),
+        var(--cream);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+    .darkTop{
+      background:
+        radial-gradient(circle at 14% 0%,rgba(95,122,78,.34),transparent 34%),
+        radial-gradient(circle at 82% 18%,rgba(241,236,227,.08),transparent 32%),
+        var(--dark);
+      color:var(--cream);
+      padding:20px 14px 30px;
+    }
+    .lightBody{padding:18px 14px 68px}
+    .page{width:min(100%,860px);margin:0 auto}
+    .heroCard{
+      border:1px solid rgba(241,236,227,.18);
+      border-radius:30px;
+      padding:26px 20px;
+      background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+      box-shadow:0 28px 70px rgba(0,0,0,.28);
+    }
+    .eyebrow{
+      display:inline-flex;
+      border:1px solid rgba(241,236,227,.22);
+      border-radius:999px;
+      padding:7px 11px;
+      color:rgba(241,236,227,.82);
+      background:rgba(241,236,227,.08);
+      font-weight:900;
+      font-size:13px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:clamp(36px,8vw,66px);
+      line-height:1.03;
+      letter-spacing:-.065em;
+      font-weight:900;
+    }
+    .heroSub{
+      margin:0;
+      color:rgba(241,236,227,.75);
+      font-size:clamp(17px,3.7vw,22px);
+      font-weight:700;
+      max-width:620px;
+    }
+    .testTabs{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .testTab{
+      border:1px solid rgba(241,236,227,.24);
+      background:rgba(241,236,227,.08);
+      color:rgba(241,236,227,.82);
+      border-radius:999px;
+      padding:9px 13px;
+      font-weight:900;
+      font-size:14px;
+      cursor:pointer;
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .testTab.active{
+      background:var(--cream);
+      color:var(--green);
+      border-color:var(--cream);
+    }
+    .testTab:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+    }
+
+    .section{
+      margin:14px 0;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(251,247,238,.86);
+      box-shadow:var(--shadow);
+      padding:16px;
+      overflow:hidden;
+    }
+    .section h2{
+      margin:0;
+      color:var(--green);
+      font-size:clamp(24px,5.5vw,38px);
+      line-height:1.12;
+      letter-spacing:-.045em;
+      font-weight:900;
+    }
+    .sectionLead{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:15px;
+      font-weight:700;
+    }
+    .choiceGrid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:9px;
+      margin-top:16px;
+    }
+    .choiceBtn,.pillBtn,.copyBtn,.skoolBtn,.nextChoice{
+      border:1px solid var(--line);
+      background:#fffdf8;
+      color:var(--green);
+      border-radius:999px;
+      min-height:48px;
+      padding:10px 10px;
+      font-size:15px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.16s ease;
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .choiceBtn.active,.pillBtn.active{
+      background:var(--green);
+      color:var(--cream2);
+      border-color:var(--green);
+    }
+    .choiceBtn:hover,.pillBtn:hover,.copyBtn:hover,.skoolBtn:hover{transform:translateY(-1px)}
+    .compPanel{
+      margin-top:14px;
+      animation:panelFade .2s ease both;
+    }
+    @keyframes panelFade{
+      from{opacity:0;transform:translateY(4px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .tag{
+      display:inline-flex;
+      border-radius:999px;
+      background:rgba(63,90,50,.16);
+      color:#263d22;
+      padding:7px 11px;
+      font-size:13px;
+      font-weight:900;
+      margin-bottom:10px;
+    }
+    .compTitle{
+      margin:0;
+      color:var(--green);
+      font-size:clamp(25px,5vw,36px);
+      line-height:1.12;
+      letter-spacing:-.045em;
+      font-weight:900;
+    }
+    .compSub{
+      margin:7px 0 0;
+      color:#615c52;
+      font-size:13.5px;
+      font-weight:700;
+      line-height:1.45;
+    }
+    .steps{
+      margin-top:12px;
+      display:grid;
+      gap:8px;
+    }
+    .stepCard{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#fffdf8,#f7f1e7);
+      border-radius:20px;
+      padding:12px;
+      box-shadow:0 10px 22px rgba(30,30,28,.06);
+    }
+    .stepTop{
+      display:grid;
+      grid-template-columns:38px 1fr;
+      gap:10px;
+      align-items:start;
+    }
+    .num{
+      width:34px;height:34px;border-radius:999px;
+      display:grid;place-items:center;
+      background:#e7e6d9;
+      color:var(--green);
+      font-weight:900;
+      font-size:17px;
+    }
+    .stepCard h3{
+      margin:0;
+      color:var(--text);
+      font-size:20px;
+      line-height:1.25;
+      letter-spacing:-.03em;
+      font-weight:900;
+    }
+    .stepText{
+      margin:5px 0 0;
+      color:#565148;
+      font-size:14px;
+      font-weight:700;
+      line-height:1.45;
+    }
+    .noah{
+      margin-top:9px;
+      padding:10px 11px;
+      border-left:4px solid var(--green);
+      border-radius:14px;
+      background:rgba(63,90,50,.085);
+    }
+    .noahLabel{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      color:var(--green);
+      font-weight:900;
+      font-size:13px;
+      margin-bottom:4px;
+    }
+    .avatar{
+      width:22px;height:22px;border-radius:50%;
+      display:grid;place-items:center;
+      background:var(--green);
+      color:var(--cream2);
+      font-size:12px;
+      font-weight:900;
+    }
+    .noah p{
+      margin:0;
+      color:#33442d;
+      font-size:14px;
+      font-weight:700;
+      line-height:1.45;
+    }
+    .videoCard{
+      margin-top:9px;
+      border:1px solid rgba(63,90,50,.18);
+      border-radius:18px;
+      overflow:hidden;
+      background:linear-gradient(135deg,#e9e4d8,#fff8e8);
+      color:var(--green);
+      position:relative;
+      min-height:132px;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      box-shadow:0 12px 26px rgba(25,33,23,.10);
+    }
+    .playCircle{
+      width:66px;height:66px;border-radius:50%;
+      display:grid;place-items:center;
+      background:rgba(255,255,255,.92);
+      color:var(--green);
+      font-size:28px;
+      box-shadow:0 12px 28px rgba(0,0,0,.18);
+    }
+    .videoLabel{
+      position:absolute;
+      left:14px;
+      bottom:12px;
+      font-weight:900;
+      font-size:17px;
+      letter-spacing:-.02em;
+    }
+    .hintCard{
+      margin-top:9px;
+      border:1px dashed rgba(63,90,50,.32);
+      border-radius:16px;
+      background:rgba(255,253,248,.70);
+      padding:14px;
+      color:#495640;
+      font-size:14px;
+      font-weight:800;
+      line-height:1.45;
+      min-height:112px;
+      display:flex;
+      align-items:center;
+    }
+    .rowBtns{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:7px;
+      margin-top:10px;
+    }
+    .pillBtn{
+      min-height:42px;
+      padding:9px 8px;
+      font-size:14px;
+      line-height:1.2;
+      white-space:normal;
+    }
+    .resultBox{
+      margin-top:14px;
+      border-radius:18px;
+      background:#fffdf8;
+      border:1px solid var(--line);
+      padding:14px;
+      color:var(--text);
+      font-size:16px;
+      font-weight:800;
+      white-space:pre-line;
+    }
+    .reflectionInput{
+      width:100%;
+      min-height:92px;
+      margin-top:10px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:#fffdf8;
+      color:var(--text);
+      padding:12px;
+      font:inherit;
+      font-size:15px;
+      font-weight:750;
+      line-height:1.5;
+      resize:vertical;
+    }
+    .reflectionInput:focus{
+      outline:2px solid rgba(63,90,50,.18);
+      border-color:var(--green);
+    }
+    .actionRow{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:9px;
+      margin-top:12px;
+    }
+    .submitBtn{
+      background:var(--green);color:var(--cream2);border-color:var(--green);
+      grid-column:1/-1;
+      font-size:17px;
+      min-height:52px;
+      border-radius:999px;
+      border:none;
+      font-weight:900;
+      cursor:pointer;
+      transition:.16s ease;
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .submitBtn:hover{transform:translateY(-1px)}
+    .submitBtn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .submitNote{
+      opacity:0;
+      max-height:0;
+      overflow:hidden;
+      font-weight:900;
+      font-size:14px;
+      margin-top:0;
+      text-align:center;
+      transition:opacity .22s ease, max-height .22s ease, margin-top .22s ease;
+    }
+    .submitNote.show{opacity:1;max-height:60px;margin-top:10px}
+    .submitNote.ok{color:var(--green)}
+    .submitNote.err{color:#b34040}
+
+    .skoolReportStep{
+      display:none;
+      margin-top:14px;
+      border:1px solid rgba(63,90,50,.24);
+      border-radius:20px;
+      background:rgba(63,90,50,.07);
+      padding:14px;
+    }
+    .skoolReportStep.show{
+      display:block;
+      animation:panelFade .24s ease both;
+    }
+    .skoolReportStatus{
+      margin:0;
+      color:var(--green);
+      font-size:15px;
+      font-weight:900;
+    }
+    .skoolReportStep .skoolBtn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      min-height:52px;
+      margin-top:10px;
+      border-radius:999px;
+      border:none;
+      background:var(--green);
+      color:var(--cream2);
+      text-decoration:none;
+      font-size:16px;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:0 14px 30px rgba(63,90,50,.17);
+    }
+    .skoolReportDone{
+      margin:10px 0 0;
+      color:#4c5546;
+      font-size:14px;
+      font-weight:800;
+      line-height:1.5;
+    }
+
+    .nextSection{
+      background:var(--dark);
+      color:var(--cream2);
+      border-radius:28px;
+      padding:20px;
+      box-shadow:0 22px 52px rgba(25,33,23,.26);
+    }
+    .nextPill{
+      display:inline-flex;
+      background:rgba(241,236,227,.11);
+      border-radius:999px;
+      padding:7px 12px;
+      font-weight:900;
+      color:rgba(241,236,227,.9);
+      font-size:14px;
+    }
+    .nextTitle{
+      margin:12px 0 16px;
+      font-size:clamp(34px,7.5vw,62px);
+      line-height:1.02;
+      font-weight:900;
+      letter-spacing:-.065em;
+      color:var(--cream2);
+    }
+    .routeBox{
+      min-height:430px;
+      border-radius:26px;
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(rgba(241,236,227,.035) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(241,236,227,.035) 1px, transparent 1px),
+        radial-gradient(circle at 72% 12%, rgba(95,122,78,.34), transparent 28%),
+        #26311f;
+      background-size:52px 52px,52px 52px,auto,auto;
+      border:1px solid rgba(241,236,227,.16);
+    }
+    .routeRing{
+      position:absolute;
+      inset:50% auto auto 50%;
+      transform:translate(-50%,-50%);
+      width:min(78vw,410px);
+      aspect-ratio:1/1;
+      border-radius:50%;
+      border:2px dashed rgba(241,236,227,.26);
+    }
+    .routeCircle{
+      position:absolute;
+      inset:50% auto auto 50%;
+      transform:translate(-50%,-50%);
+      width:min(50vw,210px);
+      aspect-ratio:1/1;
+      border-radius:50%;
+      background:rgba(241,236,227,.12);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      color:rgba(241,236,227,.9);
+      font-size:clamp(21px,5vw,30px);
+      line-height:1.18;
+      font-weight:900;
+      letter-spacing:-.04em;
+    }
+    .routeBtn{
+      position:absolute;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:58px;
+      padding:11px 18px;
+      background:#fbf7ee;
+      color:var(--green);
+      border:none;
+      border-radius:16px;
+      box-shadow:0 12px 26px rgba(0,0,0,.22);
+      font-weight:900;
+      font-size:18px;
+      text-decoration:none;
+      transform:rotate(-2deg);
+      cursor:pointer;
+      touch-action:manipulation;
+    }
+    .routeBtn:disabled{
+      opacity:.76;
+      cursor:not-allowed;
+      filter:saturate(.85);
+    }
+    .routeSelf{left:26px;top:42px}
+    .routeOnline{right:28px;top:94px;transform:rotate(4deg)}
+    .routeOffline{left:50%;bottom:44px;transform:translateX(-50%) rotate(1deg)}
+    .routeFoot{
+      margin:14px 0 0;
+      color:rgba(241,236,227,.78);
+      font-size:14px;
+      line-height:1.45;
+      font-weight:800;
+      text-align:center;
+    }
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.92);
+      z-index:9999;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:0;
+    }
+    .modal.open{display:flex}
+    .modalInner{
+      width:100vw;
+      height:100vh;
+      position:relative;
+      display:grid;
+      place-items:center;
+      background:#000;
+    }
+    .modal iframe{
+      width:100vw;
+      height:100vh;
+      border:0;
+    }
+    .closeBtn{
+      position:fixed;
+      top:calc(12px + env(safe-area-inset-top));
+      right:calc(12px + env(safe-area-inset-right));
+      z-index:10000;
+      width:44px;
+      height:44px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.25);
+      background:rgba(0,0,0,.5);
+      color:#fff;
+      font-size:24px;
+      cursor:pointer;
+    }
+
+    @media(max-width:620px){
+      .darkTop{padding:14px 10px 22px}
+      .lightBody{padding:14px 10px 58px}
+      .heroCard{border-radius:24px;padding:22px 16px}
+      .section{padding:15px;border-radius:22px;margin:14px 0}
+      .choiceGrid{grid-template-columns:1fr;gap:8px}
+      .choiceBtn{font-size:16px}
+      .steps{gap:8px}
+      .stepCard{padding:12px;border-radius:20px}
+      .stepTop{grid-template-columns:34px 1fr;gap:9px}
+      .num{width:31px;height:31px;font-size:15px}
+      .stepCard h3{font-size:18px}
+      .stepText,.noah p{font-size:14.5px}
+      .videoCard{min-height:150px}
+      .rowBtns{grid-template-columns:repeat(2,1fr);gap:7px}
+      .pillBtn{font-size:14px;min-height:44px;padding:9px 8px}
+      .hintCard{min-height:120px}
+      .routeBox{min-height:370px}
+      .routeBtn{font-size:16px;min-height:54px;padding:10px 16px}
+      .routeSelf{left:24px;top:40px}
+      .routeOnline{right:22px;top:90px}
+      .routeOffline{bottom:42px}
+      .modal iframe{width:100vw;height:100vh}
+    }
+
+
+    /* ── Section reveal ── */
+    .reveal-section{
+      animation: sectionReveal .35s ease both;
+    }
+    @keyframes sectionReveal{
+      from{opacity:0;transform:translateY(14px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    /* ── Progressive reveal ── */
+    .stepCard{
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .stepCard.hidden{
+      display:none;
+    }
+    .stepCard.entering{
+      animation: stepEnter .28s ease both;
+    }
+    @keyframes stepEnter{
+      from{opacity:0;transform:translateY(8px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .stepFooter{
+      margin-top:12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .stepDots{
+      display:flex;
+      gap:6px;
+      flex:1;
+    }
+    .stepDot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--line);
+      transition:.2s ease;
+    }
+    .stepDot.done{ background:var(--green); }
+    .stepDot.active{ background:var(--green); box-shadow:0 0 0 3px rgba(63,90,50,.18); }
+    .nextStepBtn{
+      border:none;
+      background:var(--green);
+      color:var(--cream2);
+      border-radius:999px;
+      padding:11px 20px;
+      font-size:15px;
+      font-weight:900;
+      cursor:pointer;
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
+      transition:.16s ease;
+      white-space:nowrap;
+    }
+    .nextStepBtn:hover{ transform:translateY(-1px); }
+    .nextStepBtn:disabled{ opacity:.45; cursor:not-allowed; transform:none; }
+    .allDoneMsg{
+      margin-top:12px;
+      padding:12px 14px;
+      background:rgba(63,90,50,.10);
+      border-radius:16px;
+      color:var(--green);
+      font-size:14px;
+      font-weight:900;
+      text-align:center;
+      animation: stepEnter .3s ease both;
+    }
+    .stepCountLabel{
+      color:var(--muted);
+      font-size:13px;
+      font-weight:900;
+    }
+  </style>
+</head>
+<body>
+  <div class="darkTop">
+    <div class="page">
+      <div class="heroCard">
+        <span class="eyebrow">Week 2</span>
+        <h1>代償修正</h1>
+        <p class="heroSub" id="heroSub">這週從代償，找出對你有用的動作。</p>
+        <div class="testTabs" id="testTabs"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="lightBody">
+    <div class="page">
+      <section class="section">
+        <h2 id="mainQuestion">你做 90/90 時，哪個敘述最明顯？</h2>
+        <div class="choiceGrid" id="choiceGrid"></div>
+        <div class="compPanel" id="compPanel"></div>
+      </section>
+
+      <section class="section reveal-section" id="retrySection" style="display:none">
+        <h2>調整後，再試一次</h2>
+        <p class="sectionLead" id="retryLead">這週看：做完後有沒有比較進步。</p>
+
+        <p class="sectionLead" style="margin-top:14px;">做完後，感覺有進步嗎？</p>
+        <div class="rowBtns" id="progressBtns"></div>
+
+        <p class="sectionLead" style="margin-top:16px;">哪個還最明顯？</p>
+        <div class="rowBtns" id="issueBtns"></div>
+
+        <p class="sectionLead" style="margin-top:16px;">你剛剛最意外發現的是什麼？</p>
+        <textarea class="reflectionInput" id="reflectionInput" placeholder="例如：原來我的腰一直在幫忙／原來左右差很多（可不填）"></textarea>
+
+        <div class="resultBox" id="resultText"></div>
+        <div class="actionRow" style="margin-top:12px">
+          <button class="submitBtn" id="submitBtn">送出回報 →</button>
+        </div>
+        <div class="submitNote" id="submitNote"></div>
+        <div class="skoolReportStep" id="skoolStep">
+          <p class="skoolReportStatus">已送出 ✓</p>
+          <a class="skoolBtn" id="skoolBtn" href="https://www.skool.com/mobilitywithnoah/week-2" target="_blank" rel="noopener">去 Skool 貼上 →</a>
+          <p class="skoolReportDone">幫你複製好了。到 Skool 直接貼上回報吧！</p>
+        </div>
+        <button class="nextStepBtn" id="revealNextBtn" type="button" style="width:100%;margin-top:14px;">看下一步建議 →</button>
+      </section>
+
+      <section class="nextSection reveal-section" id="nextSection" style="display:none">
+        <span class="nextPill">下一步</span>
+        <div class="nextTitle">接下來你適合哪一步？</div>
+        <div class="routeBox">
+          <div class="routeRing"></div>
+          <div class="routeCircle">小纖女<br>開髖路線</div>
+          <a class="routeBtn routeSelf" href="https://www.skool.com/mobilitywithnoah/week-2" target="_blank" rel="noopener">自己繼續</a>
+          <a class="routeBtn routeOnline" href="https://premium9to5er.com/onlinecourse/" target="_blank" rel="noopener">線上班</a>
+          <a class="routeBtn routeOffline" href="https://premium9to5er.com/bootcamp/" target="_blank" rel="noopener">線下班</a>
+        </div>
+        <div class="routeFoot">這次幫你找到卡點；線上班帶你走完整路線；線下班幫你現場修掉自己看不到的代償。</div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal" id="videoModal" aria-hidden="true">
+    <button class="closeBtn" id="closeModal" aria-label="關閉">×</button>
+    <div class="modalInner"><iframe id="modalFrame" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div>
+  </div>
+
+  <script>
+    const tests = {
+      ninety: {
+        label: '90/90',
+        prefix: 'A｜90/90',
+        question: '你做 90/90 時，哪個敘述最明顯？',
+        choices: [
+          {
+            id: 'hips',
+            label: '屁股往前跑',
+            title: '先讓屁股不要滑走',
+            sub: '屁股越做越往前。<br>代表骨盆在幫忙逃開卡點。',
+            progressText: {
+              good: '屁股比較不會往前跑。',
+              same: '屁股往前跑的狀況差不多。',
+              worse: '屁股往前跑變得更明顯。',
+              unsure: '還不太確定屁股有沒有比較穩。'
+            },
+            issueText: '但屁股往前滑還是最明顯。',
+            steps: [
+              {title:'先把坐骨坐穩', text:'轉之前先停一下，讓坐骨留在原地。', noah:'先別追求轉過去。屁股沒跑，才是真的有在動髖。'},
+              {title:'只轉一點點', text:'只做 20–30% 幅度。', noah:'屁股一跑，就是幅度太大。不用解釋，退就對了。'},
+              {title:'手撐輔助，但不硬推', text:'手指輕觸地，幫身體穩住。', noah:'手是煞車，不是油門。不要把自己推過去。'}
+            ]
+          },
+          {
+            id: 'waist',
+            label: '腰會幫忙',
+            title: '先讓腰不要補角度',
+            sub: '轉髖時腰酸、腰扭、身體後仰？<br>代表髖轉不夠，腰搶先接手了。',
+            progressText: {
+              good: '腰比較少幫忙。',
+              same: '腰幫忙的感覺差不多。',
+              worse: '腰酸、腰扭變得更明顯。',
+              unsure: '還不太確定腰有沒有比較安靜。'
+            },
+            issueText: '但腰酸、腰扭還是最明顯。',
+            steps: [
+              {title:'先吐氣收肋', text:'先吐氣，讓肋骨收下來。', video:{id:'1198013296',hash:'69a3056359',label:'吐氣收肋'}, noah:'肋骨一翻，腰就接手了。順序不能錯。'},
+              {title:'身體坐高，不後仰', text:'頭頂往上長高，不要後仰。', hint:'想像脊椎往上長，不是硬挺胸。', noah:'坐高就好，腰一想動，就是轉太多了。'},
+              {title:'只做到腰不想幫忙', text:'只做到腰不會酸、不會扭。', hint:'一酸到腰，就是幅度太大。', noah:'你要找的是髖有感、腰不知道自己在工作的那個位置。'}
+            ]
+          },
+          {
+            id: 'outer',
+            label: '大腿外側抽筋',
+            title: '先讓外側退場，再回來轉髖',
+            sub: '大腿外側很緊、很用力，甚至抽筋？<br>工作被外側搶走了。',
+            progressText: {
+              good: '大腿外側比較少搶。',
+              same: '大腿外側用力的感覺差不多。',
+              worse: '大腿外側抽筋變得更明顯。',
+              unsure: '還不太確定外側有沒有比較放掉。'
+            },
+            issueText: '但大腿外側抽筋還是最明顯。',
+            steps: [
+              {title:'放鬆大腿外側', text:'先讓大腿外側不要那麼緊。', video:{id:'1198013295',hash:'783c2e9bae',label:'側線伸展 1'}, noah:'大腿外側到側腰，很舒服的伸展感。'},
+              {title:'讓髖外側一起鬆', text:'再讓髖外側一起鬆。', video:{id:'1198013297',hash:'f306c11e65',label:'側線伸展 2'}, noah:'前三下會比較卡，後面就輕鬆了。'},
+              {title:'回來找髖轉的感覺', text:'回到 90/90，小幅度找髖轉。', hint:'不追求角度。先讓大腿外側不要搶。', noah:'你要的感覺在大腿根部，不在外側的肌肉。'}
+            ]
+          }
+        ]
+      },
+      frog: {
+        label: '支撐青蛙',
+        prefix: 'B｜支撐青蛙',
+        question: '你做支撐青蛙時，哪個敘述最明顯？',
+        choices: [
+          {
+            id: 'pelvis',
+            label: '骨盆前傾',
+            title: '先讓骨盆回到中立',
+            sub: '腰越來越凹、屁股翹起來？<br>通常是腰在幫髖補角度。',
+            progressText: {
+              good: '骨盆前傾有變好。',
+              same: '骨盆前傾的狀況差不多。',
+              worse: '骨盆前傾變得更明顯。',
+              unsure: '還不太確定骨盆有沒有比較穩。'
+            },
+            issueText: '但骨盆前傾還是最明顯。',
+            steps: [
+              {title:'先拉開髖前側', text:'用沙發伸展把前側打開，讓骨盆比較容易回到中立。', video:{id:'1198474025',hash:'fd4ab7e235',label:'沙發伸展'}, noah:'髖前側太緊，腰就會出來假裝有拉到。'},
+              {title:'接 90/90 後仰', text:'訓練髖前側在拉長狀態下控制，不是只靠被動拉開。', hint:'重點不是後仰很大，而是前側能不能慢慢被拉長、還維持住控制。', noah:'讓肌肉學會在拉長的位置工作。'},
+              {title:'縮小後坐幅度', text:'先吐氣收肋，只坐到腰不塌的位置。', hint:'每次只停在腰不凹、肋骨不彈的位置。幅度小一點，肌肉記憶才改得掉。', noah:'不要一次到最大角度。你要練的是控制。'}
+            ]
+          },
+          {
+            id: 'rib',
+            label: '肋骨外翻',
+            title: '先讓肋骨不要彈出去',
+            sub: '雙手一舉高就撐不住，胸口往前挺？<br>腹內壓沒有穩住。',
+            progressText: {
+              good: '肋骨比較不會外翻。',
+              same: '肋骨外翻的狀況差不多。',
+              worse: '肋骨外翻變得更明顯。',
+              unsure: '還不太確定肋骨有沒有比較收得住。'
+            },
+            issueText: '但肋骨外翻還是最明顯。',
+            steps: [
+              {title:'先練收肋骨', text:'先吐氣，把肋骨收下來，再開始做支撐青蛙。', video:{id:'1198013296',hash:'69a3056359',label:'收肋骨'}, noah:'肋骨一翻，腰就接手了。上半身先收住、穩住。'},
+              {title:'調整手的高度', text:'手不用一開始就舉到最高，停在肋骨快翻掉的前一刻。', hint:'今天能穩住的高度，就是今天該練的高度。', noah:'手舉越高不代表越有效。能穩住的高度，才是真的在練的高度。'},
+              {title:'用呼吸慢慢升級', text:'完成 10 下後，明天再試著把手舉高一點。', hint:'一次只升級一點點。沒有一步一步做，身體很容易回到舊代償。', noah:'你是在重建習慣，不是在挑戰極限。'}
+            ]
+          },
+          {
+            id: 'shift',
+            label: '身體偏一邊',
+            title: '先讓身體沿著中線後坐',
+            sub: '往後坐時偏左或偏右？<br>看起來有下去，其實身體在繞開比較卡的那側。',
+            progressText: {
+              good: '身體比較能維持置中。',
+              same: '身體偏一邊的狀況差不多。',
+              worse: '身體偏一邊變得更明顯。',
+              unsure: '還不太確定左右重量有沒有比較平均。'
+            },
+            issueText: '但身體偏一邊還是最明顯。',
+            steps: [
+              {title:'先做蹲姿轉髖', text:'讓左右髖先找回旋轉空間。', video:{id:'1198474023',hash:'5da5354b80',label:'蹲姿轉髖'}, noah:'不是青蛙做不好，是有一邊髖還沒準備好。'},
+              {title:'處理單側內收', text:'針對比較緊的那側，先用單側劈腿打開。', video:{id:'1198474024',hash:'f8980bd9bb',label:'單側劈腿'}, noah:'這不是你的錯，是身體天性的選擇。'},
+              {title:'擺一條線回測', text:'讓身體沿著線往後坐，觀察從哪個點開始歪掉。', hint:'縮小幅度，雙手扶地或扶牆，用鏡子看骨盆有沒有置中。只做到左右重量平均的位置。', noah:'歪掉的那一刻，就是今天的起點。不是終點。'}
+            ]
+          }
+        ]
+      },
+      split: {
+        label: '分腿伸展',
+        prefix: 'C｜分腿伸展',
+        question: '你做分腿伸展時，哪個狀況最明顯？',
+        choices: [
+          {
+            id: 'anterior',
+            label: '腰凹前傾',
+            title: '先讓腰不要代替髖前側',
+            sub: '往前時如果腰先凹，代表髖前側還沒被拉開，腰已經先接手。',
+            progressText: {
+              good: '腰比較不會先凹。',
+              same: '腰凹前傾的狀況差不多。',
+              worse: '腰凹前傾變得更明顯。',
+              unsure: '還不太確定腰有沒有比較穩。'
+            },
+            issueText: '但腰凹前傾還是最明顯。',
+            steps: [
+              {
+                title:'四足前傾後傾',
+                text:'先找到骨盆中立，讓腰知道自己有沒有跑掉。',
+                video:{id:'1198681830',hash:'dc5ccca212',label:'四足前傾後傾'},
+                noah:'腰會凹的人，不是不知道要收，是感覺不到自己跑掉了。'
+              },
+              {
+                title:'趴駱駝式',
+                text:'訓練髖屈肌在有控制的狀態下被拉長。',
+                video:{id:'1198681829',hash:'c301add1e4',label:'趴駱駝式'},
+                noah:'你要讓它習慣一邊被拉著、一邊還能撐住。'
+              },
+              {
+                title:'刻意後傾前推',
+                text:'骨盆微後傾，推到腰要凹之前就停，再慢慢回來。',
+                hint:'先吐氣收肋，骨盆微微後傾。慢慢往前推，只推到腰快要凹之前，再退回來。',
+                noah:'不是推越前面越好。你要停在腰還能維持中立的位置。'
+              }
+            ]
+          },
+          {
+            id: 'posterior',
+            label: '骨盆後捲',
+            title: '先讓腿後側不要把骨盆拉走',
+            sub: '往後時如果屁股捲起來，可能腿後側太緊，骨盆被拉進後傾。',
+            progressText: {
+              good: '骨盆比較不會被腿後側拉走。',
+              same: '骨盆後捲的狀況差不多。',
+              worse: '骨盆後捲變得更明顯。',
+              unsure: '還不太確定骨盆有沒有比較穩。'
+            },
+            issueText: '但骨盆後捲還是最明顯。',
+            steps: [
+              {
+                title:'伸腿下犬',
+                text:'讓膕繩肌習慣在拉長位置承受張力。',
+                video:{id:'1198686929',hash:'4468635132',label:'伸腿下犬'},
+                noah:'讓它相信可以在那個位置撐住。'
+              },
+              {
+                title:'椅邊坐骨後移',
+                text:'練習坐骨往後走，而不是身體往前壓。',
+                hint:'坐在椅子邊緣，雙腳踩穩，脊椎拉長。想像坐骨往後發射出去，不要用胸口往前壓。',
+                noah:'你要找的是坐骨往後翻，不是身體往前彎。'
+              },
+              {
+                title:'前腳微彎後移',
+                text:'先降低腿後側張力，只退到骨盆不後捲的位置。',
+                hint:'前腳先微彎，不急著伸直。讓腿後側有感覺，但不要拉到防備。',
+                noah:'膝蓋微彎，就不會被膝蓋困住。'
+              }
+            ]
+          },
+          {
+            id: 'shift',
+            label: '骨盆歪斜',
+            title: '先找出哪一側髖沒有跟上',
+            sub: '前後移動時骨盆往一邊跑？這是髖卡住了，身體選擇繞路走。',
+            progressText: {
+              good: '骨盆比較能維持對稱。',
+              same: '骨盆歪斜的狀況差不多。',
+              worse: '骨盆歪斜變得更明顯。',
+              unsure: '還不太確定骨盆有沒有比較置中。'
+            },
+            issueText: '但骨盆歪斜還是最明顯。',
+            steps: [
+              {
+                title:'髖旋轉流動',
+                text:'先比較左右髖旋轉差異。',
+                video:{id:'1198688492',hash:'4f332a72b6',label:'髖旋轉流動'},
+                noah:'骨盆歪斜不是叫你硬擺正，你得先搞清楚是誰沒跟上。'
+              },
+              {
+                title:'大貓內旋',
+                text:'針對比較受限的那側，處理髖關節活動度。',
+                video:{id:'1198688493',hash:'65d1234616',label:'大貓內旋'},
+                noah:'先把卡住的那側打通，再回來。'
+              },
+              {
+                title:'對稱前後移動',
+                text:'雙手扶地，小幅度來回，停在骨盆快歪掉之前。',
+                hint:'前腳踩穩，兩側髂骨朝前。每次只移動到骨盆快要歪掉之前，再慢慢回來。',
+                noah:'找一條輔助線，在歪掉之前停住。'
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    const progressOptions = [
+      {id:'good', label:'有變好'},
+      {id:'same', label:'差不多'},
+      {id:'worse', label:'更卡'},
+      {id:'unsure', label:'不確定'}
+    ];
+
+    let currentTestKey = 'ninety';
+    let selectedChoiceId = tests[currentTestKey].choices[0].id;
+    let selectedProgress = 'good';
+    let selectedIssueId = selectedChoiceId;
+
+    function currentTest(){ return tests[currentTestKey]; }
+    function currentChoice(){ return currentTest().choices.find(c => c.id === selectedChoiceId) || currentTest().choices[0]; }
+    function currentIssue(){ return currentTest().choices.find(c => c.id === selectedIssueId) || currentChoice(); }
+
+    function renderTabs(){
+      const tabs = document.getElementById('testTabs');
+      tabs.innerHTML = Object.entries(tests).map(([key,test]) => `
+        <button class="testTab ${key === currentTestKey ? 'active' : ''}" data-test="${key}" ${test.disabled ? 'disabled aria-disabled="true"' : ''}>${test.label}</button>
+      `).join('');
+      tabs.querySelectorAll('.testTab:not(:disabled)').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentTestKey = btn.dataset.test;
+          selectedChoiceId = currentTest().choices[0].id;
+          selectedIssueId = selectedChoiceId;
+          selectedProgress = 'good';
+          hideLaterSections();
+          renderAll();
+        });
+      });
+    }
+
+    function renderChoices(){
+      document.getElementById('mainQuestion').textContent = currentTest().question;
+      const grid = document.getElementById('choiceGrid');
+      grid.innerHTML = currentTest().choices.map(choice => `
+        <button class="choiceBtn ${choice.id === selectedChoiceId ? 'active' : ''}" data-choice="${choice.id}">${choice.label}</button>
+      `).join('');
+      grid.querySelectorAll('.choiceBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedChoiceId = btn.dataset.choice;
+          selectedIssueId = selectedChoiceId;
+          renderChoices();
+          renderPanel();
+          renderIssueButtons();
+          updateResult();
+          hideLaterSections();
+        });
+      });
+    }
+
+    // ── Progressive reveal state ──
+    let currentStepIndex = 0;
+
+    function renderStep(step, index){
+      const media = step.video
+        ? `<div class="videoCard" data-vimeo="${step.video.id}" data-hash="${step.video.hash}"><div class="playCircle">▶</div><div class="videoLabel">${step.video.label}</div></div>`
+        : step.hint
+          ? `<div class="hintCard">${step.hint}</div>`
+          : '';
+      return `
+        <div class="stepCard hidden" data-step="${index}">
+          <div class="stepTop"><div class="num">${index + 1}</div><div><h3>${step.title}</h3><p class="stepText">${step.text}</p></div></div>
+          ${media}
+          <div class="noah"><div class="noahLabel"><span class="avatar">N</span>Noah說</div><p>${step.noah}</p></div>
+        </div>
+      `;
+    }
+
+    function updateStepFooter(){
+      const choice = currentChoice();
+      const total = choice.steps.length;
+      const panel = document.getElementById('compPanel');
+
+      // dots
+      const dotsEl = panel.querySelector('.stepDots');
+      if(dotsEl){
+        dotsEl.innerHTML = choice.steps.map((_,i) => {
+          const cls = i < currentStepIndex ? 'done' : i === currentStepIndex ? 'active' : '';
+          return `<div class="stepDot ${cls}"></div>`;
+        }).join('');
+      }
+
+      // count label
+      const countEl = panel.querySelector('.stepCountLabel');
+      if(countEl) countEl.textContent = `${currentStepIndex + 1} / ${total}`;
+
+      // next button
+      const btn = panel.querySelector('.nextStepBtn');
+      const doneMsg = panel.querySelector('.allDoneMsg');
+      if(currentStepIndex >= total - 1){
+        if(btn){ btn.style.display = ''; btn.textContent = '完成 ✓'; btn.dataset.done = '1'; }
+        if(doneMsg) doneMsg.style.display = 'none';
+      } else {
+        if(btn){ btn.style.display = ''; btn.textContent = '做完，下一步 →'; btn.dataset.done = ''; btn.disabled = false; }
+        if(doneMsg) doneMsg.style.display = 'none';
+      }
+    }
+
+    function showStep(index){
+      const panel = document.getElementById('compPanel');
+      const cards = panel.querySelectorAll('.stepCard');
+      cards.forEach((card, i) => {
+        if(i <= index){
+          card.classList.remove('hidden');
+          if(i === index){
+            card.classList.add('entering');
+            setTimeout(() => card.classList.remove('entering'), 300);
+          }
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      currentStepIndex = index;
+      updateStepFooter();
+
+      // scroll new card into view smoothly
+      if(cards[index]){
+        setTimeout(() => cards[index].scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+      }
+    }
+
+    function renderPanel(){
+      const choice = currentChoice();
+      currentStepIndex = 0;
+      const panel = document.getElementById('compPanel');
+      const total = choice.steps.length;
+      panel.innerHTML = `
+        <span class="tag">${choice.label}</span>
+        <h2 class="compTitle">${choice.title}</h2>
+        <p class="compSub">${choice.sub}</p>
+        <div class="steps">${choice.steps.map(renderStep).join('')}</div>
+        <div class="stepFooter">
+          <div class="stepDots"></div>
+          <span class="stepCountLabel"></span>
+          <button class="nextStepBtn" type="button">做完，下一步 →</button>
+        </div>
+        <div class="allDoneMsg" style="display:none">✓ 三個動作都做完了，往下看看有沒有進步！</div>
+      `;
+      panel.querySelectorAll('.videoCard').forEach(card => {
+        card.addEventListener('click', () => openVideo(card.dataset.vimeo, card.dataset.hash));
+      });
+      panel.querySelector('.nextStepBtn').addEventListener('click', () => {
+        const btn = panel.querySelector('.nextStepBtn');
+        if(btn.dataset.done === '1'){
+          // all steps done — show completion msg and reveal retry section
+          const doneMsg = panel.querySelector('.allDoneMsg');
+          if(doneMsg) doneMsg.style.display = '';
+          btn.style.display = 'none';
+          const retrySection = document.getElementById('retrySection');
+          if(retrySection && retrySection.style.display === 'none'){
+            retrySection.style.display = '';
+            setTimeout(() => retrySection.scrollIntoView({behavior:'smooth', block:'start'}), 200);
+          }
+        } else {
+          const next = currentStepIndex + 1;
+          if(next < choice.steps.length) showStep(next);
+        }
+      });
+      showStep(0);
+    }
+
+    function renderProgressButtons(){
+      const wrap = document.getElementById('progressBtns');
+      wrap.innerHTML = progressOptions.map(opt => `
+        <button class="pillBtn ${opt.id === selectedProgress ? 'active' : ''}" data-progress="${opt.id}">${opt.label}</button>
+      `).join('');
+      wrap.querySelectorAll('.pillBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedProgress = btn.dataset.progress;
+          renderProgressButtons();
+          updateResult();
+        });
+      });
+    }
+
+    function renderIssueButtons(){
+      const wrap = document.getElementById('issueBtns');
+      const buttons = [...currentTest().choices.map(choice => ({id: choice.id, label: choice.label})), {id:'other', label:'其他'}];
+      wrap.innerHTML = buttons.map(opt => `
+        <button class="pillBtn ${opt.id === selectedIssueId ? 'active' : ''}" data-issue="${opt.id}">${opt.label}</button>
+      `).join('');
+      wrap.querySelectorAll('.pillBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedIssueId = btn.dataset.issue;
+          renderIssueButtons();
+          updateResult();
+        });
+      });
+    }
+
+    function progressText(){
+      const choice = currentChoice();
+      return choice.progressText[selectedProgress] || choice.progressText.unsure;
+    }
+
+    function issueText(){
+      if (selectedIssueId === 'other') return '但比較明顯的是：＿＿＿＿。';
+      return currentIssue().issueText;
+    }
+
+    function reflectionText(){
+      const input = document.getElementById('reflectionInput');
+      const val = input ? input.value.trim() : '';
+      return val ? `\n我最意外發現的是：${val}` : '';
+    }
+
+    function updateResult(){
+      document.getElementById('resultText').textContent = `${currentTest().prefix} 第二週調整後，${progressText()}\n${issueText()}${reflectionText()}`;
+    }
+
+    function hideLaterSections(){
+      const r = document.getElementById('retrySection');
+      const n = document.getElementById('nextSection');
+      if(r) r.style.display = 'none';
+      if(n) n.style.display = 'none';
+    }
+
+    function renderAll(){
+      renderTabs();
+      renderChoices();
+      renderPanel();
+      renderProgressButtons();
+      renderIssueButtons();
+      const reflectionInput = document.getElementById('reflectionInput');
+      if(reflectionInput) reflectionInput.value = '';
+      const skoolStep = document.getElementById('skoolStep');
+      if(skoolStep) skoolStep.classList.remove('show');
+      const submitBtn = document.getElementById('submitBtn');
+      if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = '送出回報 →'; }
+      const note = document.getElementById('submitNote');
+      if(note){ note.textContent = ''; note.className = 'submitNote'; }
+      const revealBtn = document.getElementById('revealNextBtn');
+      if(revealBtn) revealBtn.style.display = '';
+      updateResult();
+    }
+
+    document.getElementById('reflectionInput').addEventListener('input', updateResult);
+
+    document.getElementById('revealNextBtn').addEventListener('click', () => {
+      const nextSection = document.getElementById('nextSection');
+      if(nextSection){
+        nextSection.style.display = '';
+        setTimeout(() => nextSection.scrollIntoView({behavior:'smooth', block:'start'}), 120);
+      }
+      document.getElementById('revealNextBtn').style.display = 'none';
+    });
+
+    // ── Google Sheets 送出 ──
+    // 替換成你的 Apps Script 網址
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzi5pJOmFO3enztDnRT4-GE0HwMr5kB69IKf0APCfkTKJA_HBp-pUwEnA652JS7TsT5/exec';
+
+    document.getElementById('submitBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('submitBtn');
+      const note = document.getElementById('submitNote');
+      const text = document.getElementById('resultText').textContent;
+
+      btn.disabled = true;
+      btn.textContent = '送出中…';
+      note.className = 'submitNote';
+      note.textContent = '';
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        test: currentTest().label,
+        choice: currentChoice().label,
+        progress: selectedProgress,
+        issue: selectedIssueId === 'other' ? '其他' : currentIssue().label,
+        reflection: document.getElementById('reflectionInput')?.value.trim() || '',
+        result: text
+      };
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload)
+        });
+        btn.textContent = '✓ 已送出';
+        note.textContent = '';
+        note.className = 'submitNote';
+
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (copyError) {
+          const copyArea = document.createElement('textarea');
+          copyArea.value = text;
+          copyArea.style.position = 'fixed';
+          copyArea.style.opacity = '0';
+          document.body.appendChild(copyArea);
+          copyArea.select();
+          document.execCommand('copy');
+          copyArea.remove();
+        }
+
+        const skoolStep = document.getElementById('skoolStep');
+        if(skoolStep){
+          skoolStep.classList.add('show');
+          setTimeout(() => skoolStep.scrollIntoView({behavior:'smooth', block:'center'}), 100);
+        }
+
+        const revealBtn = document.getElementById('revealNextBtn');
+        if(revealBtn) revealBtn.style.display = '';
+
+      } catch(e) {
+        btn.disabled = false;
+        btn.textContent = '送出回報 →';
+        note.textContent = '送出失敗，請再試一次。';
+        note.className = 'submitNote err show';
+      }
+    });
+
+    const modal = document.getElementById('videoModal');
+    const frame = document.getElementById('modalFrame');
+    const closeModal = document.getElementById('closeModal');
+    function openVideo(id, hash){
+      const h = hash ? `?h=${hash}&` : '?';
+      frame.src = `https://player.vimeo.com/video/${id}${h}autoplay=1&muted=0&title=0&byline=0&portrait=0&badge=0&autopause=0`;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeVideo(){
+      modal.classList.remove('open');
+      frame.src = '';
+      document.body.style.overflow = '';
+    }
+    closeModal.addEventListener('click', closeVideo);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeVideo(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeVideo(); });
+
+    renderAll();
+  </script>
+</body>
+</html>
